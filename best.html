@@ -1,0 +1,441 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Лучший по профессии</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  background: #edf1f5;
+  color: #243247;
+}
+
+header {
+  background: #14263d;
+  color: white;
+  padding: 35px 20px;
+  text-align: center;
+  border-bottom: 5px solid #c9a45c;
+}
+
+header small {
+  color: #e2c781;
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+
+header h1 {
+  font-size: clamp(27px, 5vw, 42px);
+  margin: 16px 0 8px;
+}
+
+header p {
+  color: #d2dce8;
+  margin: 0;
+}
+
+.container {
+  max-width: 760px;
+  margin: 35px auto;
+  padding: 0 18px;
+}
+
+.panel {
+  background: white;
+  border-radius: 18px;
+  padding: 30px;
+  box-shadow: 0 8px 30px #17283d12;
+}
+
+.progress {
+  height: 8px;
+  background: #e7ebf0;
+  border-radius: 10px;
+  margin: 20px 0 30px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: #c9a45c;
+  transition: width .3s;
+}
+
+.question {
+  font-size: 21px;
+  font-weight: bold;
+  line-height: 1.4;
+  margin-bottom: 22px;
+}
+
+.option {
+  display: block;
+  padding: 15px;
+  border: 1px solid #dce2e9;
+  border-radius: 11px;
+  margin: 11px 0;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.option:hover {
+  border-color: #c9a45c;
+  background: #fffaf0;
+}
+
+.option input {
+  margin-right: 10px;
+  accent-color: #b18b43;
+}
+
+button {
+  width: 100%;
+  border: none;
+  border-radius: 12px;
+  padding: 17px;
+  margin-top: 22px;
+  background: #172c47;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .2s;
+}
+
+button:hover {
+  background: #29466a;
+  transform: translateY(-2px);
+}
+
+button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.hidden { display: none !important; }
+
+.counter {
+  color: #9a7839;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+#finalScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: radial-gradient(circle, #263e60, #091321);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  overflow: hidden;
+}
+
+#fireworks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.final-content {
+  position: relative;
+  z-index: 2;
+  max-width: 650px;
+  animation: appear 1.2s ease both;
+}
+
+.final-content .crown {
+  font-size: 75px;
+  margin-bottom: 15px;
+}
+
+.final-content h1 {
+  color: #f4d58b;
+  font-size: clamp(38px, 8vw, 68px);
+  margin: 10px 0;
+  text-shadow: 0 0 25px #f4d58b77;
+}
+
+.final-content h2 {
+  font-size: clamp(25px, 5vw, 38px);
+  margin: 15px 0;
+}
+
+.final-content p {
+  color: #e0e8f1;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.result {
+  display: inline-block;
+  padding: 12px 25px;
+  border: 1px solid #e7c779;
+  border-radius: 30px;
+  color: #f4d58b;
+  margin-top: 15px;
+}
+
+.final-content button {
+  background: #d1aa5f;
+  color: #17263b;
+  max-width: 280px;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: scale(.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+footer {
+  text-align: center;
+  color: #8793a1;
+  font-size: 12px;
+  padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <small>ПРОФЕССИОНАЛЬНОЕ ИСПЫТАНИЕ</small>
+  <h1>Лучший по профессии</h1>
+  <p>Внимательность. Компетентность. Ответственность.</p>
+</header>
+
+<div class="container">
+  <div class="panel" id="quiz">
+
+    <div class="counter" id="counter">ВОПРОС 1 ИЗ 5</div>
+    <div class="progress">
+      <div class="progress-bar" id="progress"></div>
+    </div>
+
+    <div id="question"></div>
+
+    <button id="next" onclick="nextQuestion()" disabled>
+      Ответить и продолжить
+    </button>
+
+  </div>
+</div>
+
+<footer>
+  Система профессиональной оценки · 2026
+</footer>
+
+<div id="finalScreen" class="hidden">
+  <canvas id="fireworks"></canvas>
+
+  <div class="final-content">
+    <div class="crown">👑</div>
+    <div style="color:#f4d58b;letter-spacing:3px">
+      РЕЗУЛЬТАТ ПОДВЕДЁН
+    </div>
+    <h1>ПОЗДРАВЛЯЕМ!</h1>
+    <h2>ВЫ — ЛУЧШАЯ!</h2>
+    <p>
+      Профессионализм, ответственность,
+      внимательность и преданность своему делу
+      не остались незамеченными.
+    </p>
+    <p>
+      Сегодня мы официально подтверждаем:
+      равных вам нет!
+    </p>
+    <div class="result" id="score"></div>
+    <button onclick="location.reload()">
+      Пройти испытание ещё раз
+    </button>
+  </div>
+</div>
+
+<script>
+const questions = [
+  {
+    text: "Вы получили платёжные документы. С чего правильнее начать работу?",
+    answers: [
+      "Сразу провести платёж, чтобы не задерживать процесс",
+      "Проверить документы и соответствие установленным требованиям",
+      "Передать документы коллеге без проверки"
+    ],
+    correct: 1
+  },
+  {
+    text: "Вы обнаружили несоответствие в документах. Ваши действия?",
+    answers: [
+      "Оставить без внимания, если ошибка небольшая",
+      "Исправить самостоятельно, не уведомляя никого",
+      "Выяснить причину и действовать по установленному порядку"
+    ],
+    correct: 2
+  },
+  {
+    text: "Коллега просит срочно отправить конфиденциальные данные в общий чат. Что делать?",
+    answers: [
+      "Проверить допустимость передачи и выбрать защищённый канал",
+      "Отправить, если коллега торопится",
+      "Переслать данные всем участникам отдела"
+    ],
+    correct: 0
+  },
+  {
+    text: "В организации изменился рабочий порядок. Как поступить?",
+    answers: [
+      "Продолжать работать по старой инструкции",
+      "Дождаться, пока коллеги сами расскажут об изменениях",
+      "Изучить актуальные правила и применять их в работе"
+    ],
+    correct: 2
+  },
+  {
+    text: "Какой главный признак настоящего профессионализма?",
+    answers: [
+      "Выполнять задачи быстрее всех любой ценой",
+      "Сочетать качество, ответственность и внимательность",
+      "Никогда не обращаться за помощью"
+    ],
+    correct: 1
+  }
+];
+
+let current = 0;
+let score = 0;
+let selected = null;
+
+function renderQuestion() {
+  selected = null;
+  const q = questions[current];
+
+  document.getElementById("counter").textContent =
+    `ВОПРОС ${current + 1} ИЗ ${questions.length}`;
+
+  document.getElementById("progress").style.width =
+    `${(current / questions.length) * 100}%`;
+
+  document.getElementById("question").innerHTML =
+    `<div class="question">${q.text}</div>` +
+    q.answers.map((answer, index) => `
+      <label class="option">
+        <input type="radio" name="answer" value="${index}">
+        ${answer}
+      </label>
+    `).join("");
+
+  document.querySelectorAll('input[name="answer"]')
+    .forEach(input => {
+      input.addEventListener("change", () => {
+        selected = Number(input.value);
+        document.getElementById("next").disabled = false;
+      });
+    });
+
+  document.getElementById("next").textContent =
+    current === questions.length - 1
+      ? "Завершить испытание"
+      : "Ответить и продолжить";
+}
+
+function nextQuestion() {
+  if (selected === null) return;
+
+  if (selected === questions[current].correct) {
+    score++;
+  }
+
+  current++;
+
+  if (current < questions.length) {
+    renderQuestion();
+  } else {
+    document.getElementById("progress").style.width = "100%";
+    document.getElementById("quiz").classList.add("hidden");
+    document.getElementById("finalScreen").classList.remove("hidden");
+    document.getElementById("score").textContent =
+      `Ваш результат: ${score} из ${questions.length}`;
+    startFireworks();
+  }
+}
+
+renderQuestion();
+
+// Анимация праздничного фейерверка
+function startFireworks() {
+  const canvas = document.getElementById("fireworks");
+  const ctx = canvas.getContext("2d");
+
+  let particles = [];
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+
+  resize();
+  window.addEventListener("resize", resize);
+
+  function burst() {
+    const x = Math.random() * canvas.width;
+    const y = Math.random() * canvas.height * 0.65;
+    const colors = ["#f4d58b", "#ffffff", "#e8a9bd",
+                    "#8ed8ff", "#f7b84b"];
+
+    for (let i = 0; i < 75; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = Math.random() * 5 + 1;
+
+      particles.push({
+        x, y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        life: 100,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      });
+    }
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach((p, index) => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.035;
+      p.life--;
+
+      ctx.globalAlpha = Math.max(0, p.life / 100);
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (p.life <= 0) particles.splice(index, 1);
+    });
+
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(animate);
+  }
+
+  burst();
+  setInterval(burst, 750);
+  animate();
+}
+</script>
+
+</body>
+</html>
